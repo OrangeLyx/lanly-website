@@ -1,0 +1,45 @@
+export const productCategories = [
+  {
+    slug: 'industrial-ovens',
+    title: 'Industrial ovens',
+    eyebrow: 'Heat processing',
+    process: 'Heating, curing, baking, aging, and heat treating',
+    industries: 'Aluminum, steel, food, coatings, chemicals, ceramics, and electrical products',
+    description: 'Batch and continuous systems engineered around demanding production requirements, temperature uniformity, and repeatable results.',
+    tone: 'orange',
+  },
+  {
+    slug: 'industrial-dryers',
+    title: 'Industrial dryers',
+    eyebrow: 'Controlled drying',
+    process: 'Moisture removal, drying, and solvent evaporation',
+    industries: 'Food, coatings, textiles, rubber, plastics, board, and insulation',
+    description: 'Repeatable drying performance for food, materials, coatings, textiles, and more, with airflow designed around the product and line speed.',
+    tone: 'steel',
+  },
+  {
+    slug: 'process-control-systems',
+    title: 'Process control',
+    eyebrow: 'Integrated systems',
+    process: 'Temperature, airflow, conveyor, recipe, and production monitoring',
+    industries: 'Integrated into Lanly ovens, dryers, and custom heat-processing systems',
+    description: 'Programmable controls and monitoring that help keep every cycle consistent, traceable, and maintainable.',
+    tone: 'navy',
+  },
+]
+
+export const industries = [
+  { name: 'Aluminum Industry', process: 'Age hardening and heat treating', href: 'https://lanly.com/industrial-oven-applications/aluminum-industry/' },
+  { name: 'Board and Insulation', process: 'Drying and curing', href: 'https://lanly.com/industrial-oven-applications/board-and-insulation/' },
+  { name: 'Ceramic Industry', process: 'Drying and heat processing', href: 'https://lanly.com/industrial-oven-applications/ceramic-industry/' },
+  { name: 'Chemical', process: 'Drying, curing, and thermal processing', href: 'https://lanly.com/industrial-oven-applications/chemical/' },
+  { name: 'Coating Processing', process: 'Drying and curing coatings', href: 'https://lanly.com/industrial-oven-applications/coating-processing/' },
+  { name: 'Electrical Industry', process: 'Curing, baking, and heat treating', href: 'https://lanly.com/industrial-oven-applications/electrical-industry/' },
+  { name: 'Food', process: 'Baking, cooking, drying, and roasting', href: 'https://lanly.com/food-industry-applications/' },
+  { name: 'Investment Casting', process: 'Drying, burnout, and heat processing', href: 'https://lanly.com/industrial-oven-applications/investment-casting/' },
+  { name: 'Lamp', process: 'Curing and thermal processing', href: 'https://lanly.com/industrial-oven-applications/lamp/' },
+  { name: 'Refractories', process: 'Drying and high-temperature processing', href: 'https://lanly.com/industrial-oven-applications/refractories/' },
+  { name: 'Rubber and Plastics', process: 'Drying, curing, and heating', href: 'https://lanly.com/industrial-oven-applications/rubber-and-plastics/' },
+  { name: 'Steel Heat Treating', process: 'Heat treating and stress relieving', href: 'https://lanly.com/industrial-oven-applications/steel-heat-treating/' },
+  { name: 'Textile Industry', process: 'Drying and curing continuous web products', href: 'https://lanly.com/industrial-oven-applications/textile-industry/' },
+]
