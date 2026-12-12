@@ -1,4 +1,42 @@
 import { useState } from 'react'
+import { foodApplications } from '../data/foodApplications'
+import { foodOvenDesigns } from '../data/foodOvenDesigns'
+import { industries, productCategories } from '../data/products'
+
+const serviceItems = [
+  { label: 'Custom Services', href: '/service/#custom-services' },
+  { label: 'Field Service', href: '/service/#field-service' },
+  { label: 'Installation and Start Up', href: '/service/#installation-start-up' },
+  { label: 'Equipment Retrofits and Upgrades', href: '/service/#equipment-retrofits' },
+  { label: 'Safety Audits', href: '/service/#safety-audits' },
+]
+
+const supportItems = [
+  { label: 'Development Laboratory', href: '/support/#development-laboratory' },
+  { label: 'Literature', href: '/support/#literature' },
+  { label: 'Photo Gallery', href: '/support/#photo-gallery' },
+  { label: 'Technical Notes', href: '/support/#technical-notes' },
+  { label: 'News & Events', href: '/support/#news-events' },
+  { label: 'Glossary', href: '/support/#glossary' },
+  { label: 'Links', href: '/support/#links' },
+]
+
+function toHash(label) {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+function NavDropdown({ label, href, items, closeMenu }) {
+  return (
+    <div className="nav-dropdown">
+      <a className="nav-dropdown-trigger" href={href} onClick={closeMenu}>{label}</a>
+      <div className="nav-submenu">
+        {items.map((item) => (
+          <a key={item.label} href={item.href} onClick={closeMenu}>{item.label}</a>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -35,12 +73,35 @@ export default function Navbar() {
 
         <nav id="site-navigation" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary navigation">
           <a href={isSubpage ? '/' : '#top'} onClick={closeMenu}>Home</a>
-          <a href="/food-industry/" onClick={closeMenu}>Food Industry Applications</a>
-          <a href="/food-oven-designs/" onClick={closeMenu}>Food Oven Designs</a>
-          <a href="/industrial-applications/" onClick={closeMenu}>Industrial Applications</a>
-          <a href="/industrial-oven-designs/" onClick={closeMenu}>Industrial Oven Designs</a>
-          <a href="/service/" onClick={closeMenu}>Service</a>
-          <a href="/support/" onClick={closeMenu}>Support</a>
+          <NavDropdown
+            label="Food Industry Applications"
+            href="/food-industry/"
+            closeMenu={closeMenu}
+            items={foodApplications.map((item) => ({
+              label: item.name,
+              href: item.name === 'Bagels' ? '/food-industry/bagels-baking-ovens/' : `/food-industry/#${toHash(item.name)}`,
+            }))}
+          />
+          <NavDropdown
+            label="Food Oven Designs"
+            href="/food-oven-designs/"
+            closeMenu={closeMenu}
+            items={foodOvenDesigns.map((item) => ({ label: item.name, href: `/food-oven-designs/#${toHash(item.name)}` }))}
+          />
+          <NavDropdown
+            label="Industrial Applications"
+            href="/industrial-applications/"
+            closeMenu={closeMenu}
+            items={industries.map((item) => ({ label: item.name, href: `/industrial-applications/#${toHash(item.name)}` }))}
+          />
+          <NavDropdown
+            label="Industrial Oven Designs"
+            href="/industrial-oven-designs/"
+            closeMenu={closeMenu}
+            items={productCategories.map((item) => ({ label: item.title, href: `/industrial-oven-designs/#${item.slug}` }))}
+          />
+          <NavDropdown label="Service" href="/service/" items={serviceItems} closeMenu={closeMenu} />
+          <NavDropdown label="Support" href="/support/" items={supportItems} closeMenu={closeMenu} />
           <a className="nav-cta" href="/contact-us/" onClick={closeMenu}>Contact Us</a>
         </nav>
       </header>

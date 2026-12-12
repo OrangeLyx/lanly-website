@@ -4,6 +4,7 @@ import FoodIndustryApplications from './pages/FoodIndustryApplications'
 import FoodOvenDesigns from './pages/FoodOvenDesigns'
 import Contact from './pages/Contact'
 import Service from './pages/Service'
+import BagelsBakingOvens from './pages/BagelsBakingOvens'
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -13,5 +14,6 @@ export default function App() {
   if (path === '/food-oven-designs') return <FoodOvenDesigns />
   if (path === '/contact-us') return <Contact />
   if (path === '/service') return <Service />
+  if (path === '/food-industry/bagels-baking-ovens') return <BagelsBakingOvens />
   return <Home />
 }

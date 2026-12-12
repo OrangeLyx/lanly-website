@@ -37,7 +37,7 @@ export default function FoodIndustryApplications() {
         <section className="food-applications-section" id="food-applications">
           <div className="food-application-grid">
             {foodApplications.map((application, index) => (
-              <div className={`food-application-bubble bubble-${(index % 5) + 1}`} style={{ '--bubble-image': `url(${application.image})` }} key={application.name}>
+              <div id={application.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')} className={`food-application-bubble bubble-${(index % 5) + 1}`} style={{ '--bubble-image': `url(${application.image})` }} key={application.name}>
                 <strong>{application.name}</strong>
                 <span>{application.process}</span>
               </div>

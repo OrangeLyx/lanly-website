@@ -56,7 +56,7 @@ export default function FoodOvenDesigns() {
         <section className="designs-list-section">
           <div className="designs-list">
             {foodOvenDesigns.map((design, index) => (
-              <article className={`design-tile design-tile-${index + 1}`} key={design.name}>
+              <article id={design.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')} className={`design-tile design-tile-${index + 1}`} key={design.name}>
                 <h3>{design.name}</h3>
                 <strong>{design.process}</strong>
                 <p>{design.description}</p>
