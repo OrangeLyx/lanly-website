@@ -1,6 +1,6 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import serviceImage from '../../photos/service.jpg'
+import serviceImage from '../../photos/Service.jpg'
 
 export default function Service() {
   return (
