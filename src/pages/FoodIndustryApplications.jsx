@@ -47,7 +47,7 @@ export default function FoodIndustryApplications() {
 
         <section className="food-clients-section">
           <div className="food-clients-heading">
-            <h2>CLIENTS INCLUDE:</h2>
+            <h2>CLIENTS</h2>
           </div>
           <div className="food-client-marquee">
             <div className="food-client-track">

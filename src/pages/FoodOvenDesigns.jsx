@@ -1,6 +1,6 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { foodOvenDesigns } from '../data/foodOvenDesigns'
+import { foodOvenDesigns, ovenAnchor, ovenDetailsHref } from '../data/foodOvenDesigns'
 
 const designsImage = 'http://lanly.com/wp-content/uploads/2014/03/7503-Griller-300x157.jpg'
 
@@ -36,29 +36,22 @@ export default function FoodOvenDesigns() {
       <main>
         <section className="designs-hero">
           <div className="designs-hero-copy">
-            <p className="eyebrow">Food Oven Designs</p>
-            <h1>Food Oven Designs</h1>
+            <h1>FOOD PROCESSING OVEN DESIGNS</h1>
           </div>
           <div className="designs-hero-media">
             <img src={designsImage} alt="food processing ovens and dryers" />
-            <span>food processing ovens and dryers</span>
           </div>
         </section>
 
         <section className="designs-intro">
-          <div>
-            <p className="eyebrow">Food Oven Designs</p>
-            <h2>FOOD PROCESSING OVEN DESIGNS</h2>
-          </div>
           <p>The Lanly Company has built a reputation for innovative engineering designs for food processing ovens and dryers. We have successfully applied forced-convection ovens and dryers to many processes. Decades of design engineering expertise help us provide the right solution for each food-processing requirement. From standard snack food dryers to custom multi-zone convection baking ovens, Lanly designs systems for consistent, efficient food production.</p>
         </section>
 
         <section className="designs-list-section">
           <div className="designs-list">
             {foodOvenDesigns.map((design, index) => (
-              <article id={design.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')} className={`design-tile design-tile-${index + 1}`} key={design.name}>
-                <h3>{design.name}</h3>
-                <strong>{design.process}</strong>
+              <article id={ovenAnchor(design.name)} className={`design-tile design-tile-${index + 1}`} key={design.name}>
+                <h3><a href={ovenDetailsHref(design.name)}>{design.name}</a></h3>
                 <p>{design.description}</p>
               </article>
             ))}
@@ -66,17 +59,12 @@ export default function FoodOvenDesigns() {
         </section>
 
         <section className="control-section control-intro">
-          <div>
-            <p className="eyebrow">CUSTOM DESIGNED INDUSTRIAL CONTROLS AND HMI SYSTEMS FOR OPTIMUM MACHINE PERFORMANCE</p>
-            <h2>CUSTOM DESIGNED INDUSTRIAL CONTROLS AND HMI SYSTEMS FOR OPTIMUM MACHINE PERFORMANCE</h2>
-          </div>
           <p>The Lanly Company’s in-house electrical controls group designs, builds, commissions and services all of the control systems provided with our industrial ovens &amp; dryers. Lanly’s electrical design team has many years of heat processing design experience so you can be sure the control system selected is proper for machine operation and will meet or exceed the latest control standards. Each control system is completely tested on the machine prior to shipment to ensure quick and trouble-free start up.</p>
         </section>
 
         <section className="control-section control-list-section">
           <div>
-            <p className="eyebrow">TYPICAL CONTROLS SYSTEMS INCLUDE</p>
-            <h2>TYPICAL CONTROLS SYSTEMS INCLUDE</h2>
+            <h2>CONTROL SYSTEM</h2>
           </div>
           <ul className="control-list">
             {controlSystems.map((item) => <li key={item}>{item}</li>)}

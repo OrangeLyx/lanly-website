@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { foodApplications } from '../data/foodApplications'
-import { foodOvenDesigns } from '../data/foodOvenDesigns'
+import { foodOvenDesigns, ovenDetailsHref } from '../data/foodOvenDesigns'
 import { industries, productCategories } from '../data/products'
 
 const serviceItems = [
@@ -9,6 +9,7 @@ const serviceItems = [
   { label: 'Installation and Start Up', href: '/service/#installation-start-up' },
   { label: 'Equipment Retrofits and Upgrades', href: '/service/#equipment-retrofits' },
   { label: 'Safety Audits', href: '/service/#safety-audits' },
+  { label: 'Careers', href: '/service/#careers' },
 ]
 
 const supportItems = [
@@ -86,7 +87,7 @@ export default function Navbar() {
             label="Food Oven Designs"
             href="/food-oven-designs/"
             closeMenu={closeMenu}
-            items={foodOvenDesigns.map((item) => ({ label: item.name, href: `/food-oven-designs/#${toHash(item.name)}` }))}
+            items={foodOvenDesigns.map((item) => ({ label: item.name, href: ovenDetailsHref(item.name) }))}
           />
           <NavDropdown
             label="Industrial Applications"
@@ -98,7 +99,11 @@ export default function Navbar() {
             label="Industrial Oven Designs"
             href="/industrial-oven-designs/"
             closeMenu={closeMenu}
-            items={productCategories.map((item) => ({ label: item.title, href: `/industrial-oven-designs/#${item.slug}` }))}
+            items={[
+              { label: 'Batch Ovens', href: '/industrial-oven-designs/#batch-ovens' },
+              { label: 'Continuous Ovens', href: '/industrial-oven-designs/#continuous-ovens' },
+              { label: 'Custom Designs', href: '/industrial-oven-designs/#custom-designs' },
+            ]}
           />
           <NavDropdown label="Service" href="/service/" items={serviceItems} closeMenu={closeMenu} />
           <NavDropdown label="Support" href="/support/" items={supportItems} closeMenu={closeMenu} />
