@@ -10,7 +10,6 @@ export default function Footer() {
       </address>
       <div className="footer-contact">
         <a href="tel:+12167311115">(216) 731-1115</a>
-        <span>Fax: (216) 731-7900</span>
         <a href="mailto:sales@lanly.com">sales@lanly.com</a>
       </div>
       <a className="footer-social" href="https://www.linkedin.com/company/the-lanly-company/" target="_blank" rel="noopener noreferrer" aria-label="The Lanly Company on LinkedIn (opens in a new tab)">

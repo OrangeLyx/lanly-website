@@ -80,7 +80,7 @@ export default function Navbar() {
             closeMenu={closeMenu}
             items={foodApplications.map((item) => ({
               label: item.name,
-              href: item.name === 'Bagels' ? '/food-industry/bagels-baking-ovens/' : `/food-industry/#${toHash(item.name)}`,
+              href: `/food-industry/#food-${toHash(item.name)}`,
             }))}
           />
           <NavDropdown
