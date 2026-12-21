@@ -75,7 +75,7 @@ export default function Navbar() {
         <nav id="site-navigation" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary navigation">
           <a href={isSubpage ? '/' : '#top'} onClick={closeMenu}>Home</a>
           <NavDropdown
-            label="Food Industry Applications"
+            label="Food Industry Oven"
             href="/food-industry/"
             closeMenu={closeMenu}
             items={foodApplications.map((item) => ({
